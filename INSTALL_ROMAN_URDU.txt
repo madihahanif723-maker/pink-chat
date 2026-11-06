@@ -1,0 +1,41 @@
+PINKCHAT - INSTALL KARNE KA ASAN TAREEQA (WINDOWS)
+
+1) ZIP file ko Extract All karein.
+2) Extract hone ke baad PinkChat folder ko VS Code mein Open Folder karein.
+3) Pehle MongoDB install/run karein ya MongoDB Atlas ka connection URI lein.
+4) VS Code mein Terminal > New Terminal kholein.
+5) Backend install karein:
+   cd backend
+   npm install
+6) backend folder mein .env.example ki copy bana kar uska naam .env rakhein.
+   .env file mein MONGO_URI aur JWT_SECRET set karein.
+   Local MongoDB ke liye MONGO_URI=mongodb://127.0.0.1:27017/pinkchat
+7) Backend start karein:
+   npm run dev
+8) VS Code mein doosra terminal kholein (backend terminal ko band na karein).
+9) Frontend install karein:
+   cd frontend
+   npm install
+10) Frontend start karein:
+    npm run dev
+11) Browser mein http://localhost:5173 open karein aur Register karein.
+12) Real-time chat test karne ke liye doosre browser ya Incognito window mein doosra account banayein.
+
+FEATURES:
+- Register/Login, contact search, online status
+- Private chat aur group chat
+- Text messages, image attachments, reply, edit, delete, emoji reactions
+- Typing indicator, read receipts, chat search
+- Favorites, archive, mute
+- Text/photo status (24-hour expiry)
+- Profile edit aur profile reset
+- App light/dark mode aur color themes
+- Har chat ka apna wallpaper
+- Audio/video calls with full-screen mobile layout, incoming caller name, mute, camera, speaker, call timer and connection status
+- Recent call history (saved in this browser)
+
+IMPORTANT:
+- Account aur messages delete kiye baghair profile reset hoti hai.
+- Status image URL ya uploaded photo se add kar sakte hain.
+- Audio/video calling ke liye browser microphone/camera permission chahiye. Internet par reliable calls ke liye TURN service recommended hai. frontend/.env mein VITE_TURN_URL, VITE_TURN_USERNAME aur VITE_TURN_CREDENTIAL set karke frontend restart karein. Localhost par testing ke liye HTTPS ki zaroorat nahi hoti, lekin public website par HTTPS zaroori hai.
+- Ye educational starter app hai, production WhatsApp replacement ya end-to-end encrypted messenger nahi.

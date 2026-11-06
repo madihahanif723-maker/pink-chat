@@ -1,0 +1,27 @@
+PINKCHAT UI + CALL UPDATE
+
+UI improvements
+- Responsive app shell for phone, tablet and desktop viewport heights.
+- Chat header actions wrap on medium/small screens instead of overflowing.
+- Message composer respects mobile safe-area spacing.
+- Profile, group and status dialogs scroll within short phone screens.
+- Fixed nested button markup in the conversation list.
+- Better keyboard focus and accessible labels for key actions.
+
+Calling improvements
+- Full-screen responsive call screen on mobile and centered call window on desktop.
+- Incoming call card displays the caller name and call type, with Accept/Decline.
+- Incoming calls time out after 35 seconds and are saved as missed calls.
+- Outgoing calls end and save as missed after 45 seconds without connection.
+- Microphone mute, video camera toggle and speaker toggle.
+- Call duration and connection state display.
+- Early ICE candidate buffering to reduce WebRTC setup race conditions.
+- Call history (incoming, outgoing, missed) saved in browser localStorage.
+- Optional TURN server environment variables documented in frontend/.env.example.
+
+Verification
+- Backend JavaScript syntax checks passed.
+- Frontend JSX/JavaScript syntax parsing passed.
+- Package JSON validation passed.
+- ZIP integrity test passed after packaging.
+- Full Vite production build and real two-device audio/video tests could not be run in this environment. Configure HTTPS and a TURN server for reliable internet calls.
