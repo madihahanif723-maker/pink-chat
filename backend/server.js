@@ -17,9 +17,26 @@ import { registerCallEvents } from "./socket/call.socket.js";
 dotenv.config();
 const app = express();
 const server = http.createServer(app);
-const allowedOrigin = process.env.CLIENT_URL || "http://localhost:5173";
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
-app.use(cors({ origin: allowedOrigin, credentials: true }));
+function isAllowedOrigin(origin) {
+  if (!origin || allowedOrigins.includes(origin)) return true;
+
+  try {
+    const url = new URL(origin);
+    return ["http:", "https:"].includes(url.protocol)
+      && ["localhost", "127.0.0.1"].includes(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+const corsOrigin = (origin, callback) => callback(null, isAllowedOrigin(origin));
+
+app.use(cors({ origin: corsOrigin, credentials: true }));
 app.use(express.json({ limit: "2mb" }));
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -32,7 +49,7 @@ app.use("/api/groups", groupRoutes);
 app.use("/api/status", statusRoutes);
 
 const io = new Server(server, {
-  cors: { origin: allowedOrigin, methods: ["GET", "POST"], credentials: true }
+  cors: { origin: corsOrigin, methods: ["GET", "POST"], credentials: true }
 });
 app.set("io", io);
 

@@ -86,11 +86,28 @@ router.post("/message/:id/reaction", async (req, res) => {
 });
 
 router.patch("/:conversationId/read", async (req, res) => {
-  await Message.updateMany(
-    { conversationId: req.params.conversationId, sender: { $ne: req.userId }, readBy: { $ne: req.userId } },
-    { $addToSet: { readBy: req.userId } }
-  );
-  res.json({ message: "Messages marked as read." });
+  const { conversationId } = req.params;
+  let allowed = false;
+  if (conversationId.startsWith("group:")) {
+    const groupId = conversationId.slice(6);
+    if (/^[\da-f]{24}$/i.test(groupId)) {
+      allowed = Boolean(await Group.exists({ _id: groupId, members: req.userId }));
+    }
+  } else if (conversationId.startsWith("private:")) {
+    const participants = conversationId.slice(8).split(":");
+    allowed = participants.length === 2 && participants.includes(String(req.userId));
+  }
+  if (!allowed) return res.status(403).json({ message: "You cannot access this conversation." });
+
+  try {
+    await Message.updateMany(
+      { conversationId, sender: { $ne: req.userId }, readBy: { $ne: req.userId } },
+      { $addToSet: { readBy: req.userId } }
+    );
+    res.json({ message: "Messages marked as read." });
+  } catch {
+    res.status(500).json({ message: "Could not mark messages as read." });
+  }
 });
 
 export default router;

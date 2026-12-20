@@ -89,6 +89,7 @@ npm run dev
 ```
 
 Open `http://localhost:5173` in your browser. Register two accounts in separate browser sessions to test real-time chat.
+If Vite uses another port because `5173` is busy, local `localhost` and `127.0.0.1` ports are also allowed by the backend. For deployment, set `CLIENT_URL` to the exact frontend origin (multiple origins can be comma-separated).
 
 ## Important notes
 

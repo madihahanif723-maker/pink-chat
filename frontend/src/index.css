@@ -11,7 +11,7 @@ button { cursor: pointer; }
 .field:focus { border-color: #ec4899; box-shadow: 0 0 0 3px #fce7f355; }
 
 /* Responsive app shell and polished call experience */
-html, body, #root { width: 100%; min-height: 100%; }
+html, body, #root { min-height: 100%; }
 body { overflow-x: hidden; overflow-y: auto; }
 button, select, input, textarea { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #ec4899; outline-offset: 2px; }
@@ -51,3 +51,42 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 .pinkchat-incoming-avatar { animation: pinkchat-ring-pulse 1.5s ease-in-out infinite; }
 @keyframes pinkchat-ring-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(236,72,153,.22); } 50% { box-shadow: 0 0 0 9px rgba(236,72,153,0); } }
+
+.pinkchat-dark .pinkchat-shell {
+  border-color: #273246;
+  background: #0e1522;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .4);
+}
+.pinkchat-dark .pinkchat-conversation > header,
+.pinkchat-dark .pinkchat-details-panel { background: #111827; }
+.pinkchat-dark [class~="border-pink-100"],
+.pinkchat-dark [class~="border-pink-100/50"],
+.pinkchat-dark [class~="border-pink-100/60"],
+.pinkchat-dark [class~="border-pink-200"] { border-color: #273246 !important; }
+.pinkchat-dark [class~="bg-white"],
+.pinkchat-dark [class~="bg-white/80"],
+.pinkchat-dark [class~="bg-white/90"] { background-color: #182132 !important; }
+.pinkchat-dark [class~="bg-pink-50"],
+.pinkchat-dark [class~="bg-pink-50/70"],
+.pinkchat-dark [class~="bg-pink-100"],
+.pinkchat-dark [class~="bg-slate-100"] { background-color: #1c283a !important; }
+.pinkchat-dark [class~="hover:bg-pink-50"]:hover,
+.pinkchat-dark [class~="hover:bg-pink-50/70"]:hover,
+.pinkchat-dark [class~="hover:bg-amber-50"]:hover { background-color: #253247 !important; }
+.pinkchat-dark [class~="text-slate-800"],
+.pinkchat-dark [class~="text-slate-700"],
+.pinkchat-dark [class~="text-slate-600"] { color: #e4e9f2 !important; }
+.pinkchat-dark [class~="text-slate-500"] { color: #9aa8bc !important; }
+.pinkchat-dark [class~="text-slate-400"] { color: #78879b !important; }
+.pinkchat-dark .pinkchat-incoming-bubble {
+  border-color: #2a374c !important;
+  background: #182132 !important;
+  color: #e4e9f2 !important;
+}
+.pinkchat-dark .field {
+  border-color: #2a374c;
+  background: #0f1724;
+  color: #e4e9f2;
+}
+.pinkchat-dark .field::placeholder,
+.pinkchat-dark input::placeholder { color: #8290a4; }
